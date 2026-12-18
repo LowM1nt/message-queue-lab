@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de Filas: confirmação, reentrega e mensagens mortas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pagina">
+  <header class="topo">
+    <span class="selo"><span class="ponto"></span>Projeto pessoal de estudo</span>
+    <h1>Laboratório de Filas de Mensagens</h1>
+    <p class="sub">Entrega pelo menos uma vez, tempo de visibilidade, confirmação e fila de mensagens mortas. A lógica desta página segue a mesma regra de <code>src/queue.js</code>, coberta por 12 testes automatizados.</p>
+  </header>
+
+  <section class="cartao">
+    <span class="rotulo">Simule um consumidor que às vezes falha</span>
+    <div class="form-grade">
+      <label>Mensagens publicadas: <span class="valor" id="total-valor">12</span>
+        <input type="range" id="total" min="1" max="40" step="1" value="12">
+      </label>
+      <label>Chance de falha por entrega: <span class="valor" id="falha-valor">30%</span>
+        <input type="range" id="falha" min="0" max="90" step="5" value="30">
+      </label>
+      <label>Máximo de entregas antes da fila de mortas: <span class="valor" id="max-valor">3</span>
+        <input type="range" id="maximo" min="1" max="6" step="1" value="3">
+      </label>
+      <label>Tempo de visibilidade: <span class="valor" id="vis-valor">30 segundos</span>
+        <input type="range" id="visibilidade" min="5" max="120" step="5" value="30">
+      </label>
+    </div>
+    <div class="log" id="passos" aria-live="polite"></div>
+    <p class="resumo" id="resumo"></p>
+  </section>
+
+  <section class="cartao">
+    <span class="rotulo">Espera entre tentativas, dobrando com teto</span>
+    <div class="form-grade">
+      <label>Espera da primeira nova tentativa: <span class="valor" id="base-valor">1 segundo</span>
+        <input type="range" id="base" min="1" max="10" step="1" value="1">
+      </label>
+      <label>Teto da espera: <span class="valor" id="teto-valor">60 segundos</span>
+        <input type="range" id="teto" min="10" max="300" step="10" value="60">
+      </label>
+    </div>
+    <div class="barras" id="esperas"></div>
+    <p class="resumo">Espaçar a nova tentativa evita transformar uma falha temporária em uma rajada contra o serviço que já está com problema.</p>
+  </section>
+
+  <section class="grade">
+    <article class="cartao passo">
+      <span class="numero">1</span>
+      <h2>Confirmar só depois de concluir</h2>
+      <p>A confirmação remove a mensagem. Confirmar antes de terminar o trabalho transforma uma falha no meio do caminho em perda silenciosa.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">2</span>
+      <h2>Reentrega pede idempotência</h2>
+      <p>Se a mensagem pode chegar duas vezes, o consumidor precisa reconhecer o que já processou antes de repetir o efeito.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">3</span>
+      <h2>Mensagem morta com motivo</h2>
+      <p>Depois do limite de entregas, a mensagem sai da fila principal com o motivo registrado, para investigação sem travar as demais.</p>
+    </article>
+  </section>
+
+  <p class="rodape">Código e testes no <a href="https://github.com/LowM1nt/message-queue-lab">repositório do GitHub</a>. Os valores desta página são ilustrativos, para estudo.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

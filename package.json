@@ -1,0 +1,1 @@
+{"name":"message-queue-lab","version":"1.0.0","private":true,"type":"module","description":"Laboratório interativo de filas de mensagens: confirmação, tempo de visibilidade, reentrega e fila de mensagens mortas.","scripts":{"test":"node --test tests/queue.test.js"}}
